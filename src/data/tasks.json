@@ -1,0 +1,76 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Wireframes",
+      "description": "Set up high-fidelity prototypes with conditional logic",
+      "tag": "Design",
+      "date": "2025-08-26",
+      "status": "todo"
+    },
+    {
+      "id": 2,
+      "title": "Graphic Design",
+      "description": "Graphic Design edits and refinements",
+      "tag": "Creative",
+      "date": "2025-08-27",
+      "status": "todo"
+    },
+    {
+      "id": 3,
+      "title": "Software Installation",
+      "description": "Install and configure development tools",
+      "tag": "Setup",
+      "date": "2025-08-23",
+      "status": "todo"
+    },
+    {
+      "id": 4,
+      "title": "Data Entry",
+      "description": "Data entry cleanup and validation",
+      "tag": "Operations",
+      "date": "2025-08-27",
+      "status": "inprogress"
+    },
+    {
+      "id": 5,
+      "title": "Presentation",
+      "description": "Presentation slide design",
+      "tag": "Development",
+      "date": "2025-08-30",
+      "status": "inprogress"
+    },
+    {
+      "id": 6,
+      "title": "Database Design",
+      "description": "Database schema and optimization",
+      "tag": "Infrastructure",
+      "date": "2025-08-24",
+      "status": "inprogress"
+    },
+    {
+      "id": 7,
+      "title": "Social Media",
+      "description": "Social media scheduling and posting",
+      "tag": "Marketing",
+      "date": "2025-08-28",
+      "status": "done"
+    },
+    {
+      "id": 8,
+      "title": "API Integration",
+      "description": "Integrate payment gateway APIs",
+      "tag": "Backend",
+      "date": "2025-08-29",
+      "status": "inprogress"
+    },
+    {
+      "id": 9,
+      "title": "Documentation",
+      "description": "Complete API documentation",
+      "tag": "Documentation",
+      "date": "2025-08-25",
+      "status": "done"
+    }
+  ]
+}
