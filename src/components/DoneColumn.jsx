@@ -29,8 +29,8 @@ export default function DoneColumn({ tasks }) {
         <div className="flex-1 flex flex-col min-w-0 w-full">
             <div className="flex items-center gap-3 mb-6">
                 <div className="flex items-center gap-3">
-                    <h2 className="text-lg font-semibold text-gray-900">Done</h2>
-                    <span className="text-sm font-medium text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">
+                    <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Done</h2>
+                    <span className="text-sm font-medium text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2.5 py-1 rounded-full">
                         {visibleTasks.length}
                     </span>
                 </div>
@@ -45,7 +45,7 @@ export default function DoneColumn({ tasks }) {
                                         : "done-filter"
                                 )
                             }
-                            className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 focus:outline-none"
+                            className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none transition-colors"
                         >
                             <svg
                                 className="w-4 h-4"
@@ -63,13 +63,13 @@ export default function DoneColumn({ tasks }) {
                             Filter
                         </button>
                         <div
-                            className={`absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg text-sm text-gray-700 py-2 z-40 ${
+                            className={`absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg text-sm text-gray-700 dark:text-gray-300 py-2 z-40 transition-colors ${
                                 activeDropdown === "done-filter"
                                     ? "block"
                                     : "hidden"
                             }`}
                         >
-                            <p className="px-4 pb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                            <p className="px-4 pb-2 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
                                 Filter by tag
                             </p>
                             <button
@@ -78,7 +78,7 @@ export default function DoneColumn({ tasks }) {
                                     setFilterTagForColumn("done", "all");
                                     setActiveDropdown(null);
                                 }}
-                                className="w-full text-left px-4 py-2 hover:bg-gray-50"
+                                className="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                             >
                                 All
                             </button>
@@ -90,7 +90,7 @@ export default function DoneColumn({ tasks }) {
                                         setFilterTagForColumn("done", tag);
                                         setActiveDropdown(null);
                                     }}
-                                    className="w-full text-left px-4 py-2 hover:bg-gray-50"
+                                    className="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                                 >
                                     {tag}
                                 </button>
@@ -107,7 +107,7 @@ export default function DoneColumn({ tasks }) {
                                         : "done-sort"
                                 )
                             }
-                            className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 focus:outline-none"
+                            className="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none transition-colors"
                         >
                             <svg
                                 className="w-4 h-4"
@@ -125,13 +125,13 @@ export default function DoneColumn({ tasks }) {
                             Sort
                         </button>
                         <div
-                            className={`absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg text-sm text-gray-700 py-2 z-40 ${
+                            className={`absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg text-sm text-gray-700 dark:text-gray-300 py-2 z-40 transition-colors ${
                                 activeDropdown === "done-sort"
                                     ? "block"
                                     : "hidden"
                             }`}
                         >
-                            <p className="px-4 pb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                            <p className="px-4 pb-2 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
                                 Sort by date
                             </p>
                             <button
@@ -140,7 +140,7 @@ export default function DoneColumn({ tasks }) {
                                     setSortOrderForColumn("done", "newest");
                                     setActiveDropdown(null);
                                 }}
-                                className="w-full text-left px-4 py-2 hover:bg-gray-50"
+                                className="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                             >
                                 Newest first
                             </button>
@@ -150,7 +150,7 @@ export default function DoneColumn({ tasks }) {
                                     setSortOrderForColumn("done", "oldest");
                                     setActiveDropdown(null);
                                 }}
-                                className="w-full text-left px-4 py-2 hover:bg-gray-50"
+                                className="w-full text-left px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                             >
                                 Oldest first
                             </button>
@@ -160,7 +160,7 @@ export default function DoneColumn({ tasks }) {
             </div>
             <div className="space-y-4 flex-1 overflow-visible ">
                 {visibleTasks.length === 0 && (
-                    <p className="text-sm text-gray-500 text-center py-6">
+                    <p className="text-sm text-gray-500 dark:text-gray-400 text-center py-6">
                         No tasks found
                     </p>
                 )}

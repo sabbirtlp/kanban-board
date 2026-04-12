@@ -44,20 +44,20 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4 py-12">
+        <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-gray-900 px-4 py-12 transition-colors duration-200">
             <div className="w-full max-w-md">
                 <div className="flex items-center justify-center gap-2 mb-10">
                     <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
                         <span className="text-white font-bold text-xl">K</span>
                     </div>
-                    <span className="font-bold text-2xl text-gray-900">Kanban</span>
+                    <span className="font-bold text-2xl text-gray-900 dark:text-white">Kanban</span>
                 </div>
 
-                <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8">
-                    <h1 className="text-2xl font-bold text-gray-900 mb-1">
+                <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm p-8 transition-colors">
+                    <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
                         Create account
                     </h1>
-                    <p className="text-sm text-gray-500 mb-8">
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">
                         Sign up to save your board on this device.
                     </p>
 
@@ -74,7 +74,7 @@ export default function RegisterPage() {
                         <div>
                             <label
                                 htmlFor="register-name"
-                                className="block text-sm font-medium text-gray-700 mb-2"
+                                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
                             >
                                 Name
                             </label>
@@ -85,7 +85,7 @@ export default function RegisterPage() {
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 required
-                                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none"
+                                className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-700 px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder-gray-500 focus:border-gray-900 dark:focus:border-blue-500 focus:outline-none transition-colors"
                                 placeholder="Your name"
                             />
                         </div>
@@ -93,7 +93,7 @@ export default function RegisterPage() {
                         <div>
                             <label
                                 htmlFor="register-email"
-                                className="block text-sm font-medium text-gray-700 mb-2"
+                                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
                             >
                                 Email
                             </label>
@@ -104,7 +104,7 @@ export default function RegisterPage() {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
-                                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none"
+                                className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-700 px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder-gray-500 focus:border-gray-900 dark:focus:border-blue-500 focus:outline-none transition-colors"
                                 placeholder="you@example.com"
                             />
                         </div>
@@ -112,7 +112,7 @@ export default function RegisterPage() {
                         <div>
                             <label
                                 htmlFor="register-password"
-                                className="block text-sm font-medium text-gray-700 mb-2"
+                                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
                             >
                                 Password
                             </label>
@@ -124,7 +124,7 @@ export default function RegisterPage() {
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
                                 minLength={MIN_PASSWORD}
-                                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none"
+                                className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-700 px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder-gray-500 focus:border-gray-900 dark:focus:border-blue-500 focus:outline-none transition-colors"
                                 placeholder={`At least ${MIN_PASSWORD} characters`}
                             />
                         </div>
@@ -132,7 +132,7 @@ export default function RegisterPage() {
                         <div>
                             <label
                                 htmlFor="register-confirm"
-                                className="block text-sm font-medium text-gray-700 mb-2"
+                                className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
                             >
                                 Confirm password
                             </label>
@@ -143,7 +143,7 @@ export default function RegisterPage() {
                                 value={confirm}
                                 onChange={(e) => setConfirm(e.target.value)}
                                 required
-                                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none"
+                                className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-700 px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder-gray-500 focus:border-gray-900 dark:focus:border-blue-500 focus:outline-none transition-colors"
                                 placeholder="Repeat password"
                             />
                         </div>
@@ -151,17 +151,17 @@ export default function RegisterPage() {
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="w-full rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white hover:bg-gray-800 disabled:opacity-60 transition-colors"
+                            className="w-full rounded-xl bg-gray-900 dark:bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-gray-800 dark:hover:bg-blue-700 disabled:opacity-60 transition-colors"
                         >
                             {submitting ? "Creating account…" : "Create account"}
                         </button>
                     </form>
 
-                    <p className="mt-8 text-center text-sm text-gray-600">
+                    <p className="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
                         Already have an account?{" "}
                         <Link
                             to="/login"
-                            className="font-medium text-blue-600 hover:text-blue-700"
+                            className="font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
                         >
                             Sign in
                         </Link>

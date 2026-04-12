@@ -2,9 +2,9 @@ import { useAuth } from "../hooks/useAuth";
 import { NavLink, useNavigate } from "react-router-dom";
 
 const navInactive =
-    "flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors";
+    "flex items-center gap-3 px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors";
 const navActive =
-    "flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-blue-600 bg-blue-50";
+    "flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30";
 
 function initials(name, email) {
     const n = (name || "").trim();
@@ -33,13 +33,13 @@ export default function Sidebar() {
     };
 
     return (
-        <aside className="w-full lg:w-64 bg-white border-gray-200 flex flex-col border-b lg:border-b-0 lg:border-r">
+        <aside className="w-full lg:w-64 bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 flex flex-col border-b lg:border-b-0 lg:border-r transition-colors duration-200">
             <div className="px-4 py-6 sm:px-6">
                 <div className="flex items-center gap-2 mb-8">
                     <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
                         <span className="text-white font-bold text-lg">K</span>
                     </div>
-                    <span className="font-bold text-lg text-gray-900">Kanban</span>
+                    <span className="font-bold text-lg text-gray-900 dark:text-white">Kanban</span>
                 </div>
 
                 <nav className="space-y-1">
@@ -156,7 +156,7 @@ export default function Sidebar() {
                 </nav>
             </div>
 
-            <div className="mt-auto px-4 py-6 sm:px-6 border-t border-gray-200 space-y-3">
+            <div className="mt-auto px-4 py-6 sm:px-6 border-t border-gray-200 dark:border-gray-800 space-y-3 transition-colors duration-200">
                 <div className="flex items-center gap-3">
                     <div
                         className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0"
@@ -165,10 +165,10 @@ export default function Sidebar() {
                         {initials(user?.name, user?.email)}
                     </div>
                     <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">
+                        <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
                             {user?.name || "User"}
                         </p>
-                        <p className="text-xs text-gray-500 truncate">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
                             {user?.email}
                         </p>
                     </div>
@@ -176,7 +176,7 @@ export default function Sidebar() {
                 <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                    className="w-full rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                 >
                     Log out
                 </button>
