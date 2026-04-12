@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import ThemeToggleButton from "../components/ThemeToggleButton";
 
 export default function LoginPage() {
     const { user, login } = useAuth();
@@ -32,6 +33,9 @@ export default function LoginPage() {
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-gray-900 px-4 py-12 transition-colors duration-200">
+            <div className="absolute top-4 right-4">
+                <ThemeToggleButton />
+            </div>
             <div className="w-full max-w-md">
                 <div className="flex items-center justify-center gap-2 mb-10">
                     <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">

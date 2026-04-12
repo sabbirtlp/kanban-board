@@ -1,6 +1,7 @@
 import { useContext, useMemo, useState } from "react";
 import AddTaskModal from "../components/AddTaskModal";
 import { TaskContext } from "../context/taskContext";
+import ThemeToggleButton from "../components/ThemeToggleButton";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -118,6 +119,7 @@ export default function CalendarPage() {
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
+                        <ThemeToggleButton />
                         <button
                             type="button"
                             onClick={goToday}
