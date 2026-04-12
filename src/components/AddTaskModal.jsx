@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { TaskContext } from "../context/TaskContext";
+import { TaskContext } from "../context/taskContext";
 
 export default function AddTaskModal() {
     const { dispatch, editingTask, closeModal } = useContext(TaskContext);
@@ -9,7 +9,7 @@ export default function AddTaskModal() {
         editingTask || {
             title: "",
             description: "",
-            tag: "design",
+            tag: "Design",
             date: "",
             status: "todo"
         }
@@ -105,15 +105,15 @@ export default function AddTaskModal() {
                                 onChange={handleChange}
                                 className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 focus:border-gray-900 focus:outline-none"
                             >
-                                <option value="design">Design</option>
-                                <option value="operations">Operations</option>
-                                <option value="marketing">Marketing</option>
-                                <option value="creative">Creative</option>
-                                <option value="development">Development</option>
-                                <option value="backend">Backend</option>
-                                <option value="setup">Setup</option>
-                                <option value="infrastructure">Infrastructure</option>
-                                <option value="documentation">Documentation</option>
+                                <option value="Design">Design</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Creative">Creative</option>
+                                <option value="Development">Development</option>
+                                <option value="Backend">Backend</option>
+                                <option value="Setup">Setup</option>
+                                <option value="Infrastructure">Infrastructure</option>
+                                <option value="Documentation">Documentation</option>
                             </select>
                         </div>
 

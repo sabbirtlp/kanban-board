@@ -1,7 +1,7 @@
 import DoneColumn from "./DoneColumn";
 import InProgressColumn from "./InProgressColumn";
 import TodoColumn from "./TodoColumn";
-import { TaskContext } from "../context/TaskContext";
+import { TaskContext } from "../context/taskContext";
 import { useContext } from "react";
 
 export default function KanbanBoard() {

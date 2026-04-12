@@ -2,7 +2,7 @@ import Header from "./Header";
 import KanbanBoard from "./KanbanBoard";
 import AddTaskModal from "./AddTaskModal";
 import { useContext } from "react";
-import { TaskContext } from "../context/TaskContext";
+import { TaskContext } from "../context/taskContext";
 
 export default function MainContent() {
 

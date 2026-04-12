@@ -1,10 +1,13 @@
-import { useContext, useState } from "react";
-import { TaskContext } from "../context/TaskContext";
+import { useContext, useState, useRef, useEffect } from "react";
+import { TaskContext } from "../context/taskContext";
+import { getTagBadgeClasses } from "../data/tagColors";
 
 export default function TaskCard({ task }) {
 
     const { dispatch, openEditModal } = useContext(TaskContext);
     const [openThreeDotMenu, setOpenThreeDotMenu] = useState(false);
+
+    const menuRef = useRef(null);
 
     const { id, title, description, tag, date, status } = task;
 
@@ -32,18 +35,34 @@ export default function TaskCard({ task }) {
     };
 
     const handleEdit = () => {
+        if (isDone) return;
         openEditModal(task);
         setOpenThreeDotMenu(false);
     };
 
+    // ✅ Close dropdown when clicking outside
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (menuRef.current && !menuRef.current.contains(event.target)) {
+                setOpenThreeDotMenu(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
     return (
         <div
-            className={`bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-shadow relative
-            ${isDone ? "opacity-75" : ""}`}
+            className={`  bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-shadow relative 
+            `}
         >
 
             {/* Three Dot Menu */}
-            <div className="absolute top-4 right-4 text-gray-500">
+            <div ref={menuRef} className="absolute top-4 right-4 text-gray-500">
 
                 <button
                     type="button"
@@ -56,7 +75,7 @@ export default function TaskCard({ task }) {
                 </button>
 
                 {openThreeDotMenu && (
-                    <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg text-sm text-gray-700 py-2 z-40">
+                    <div className={`absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg text-sm text-gray-700 py-2 z-10 ${isDone ? " z-10" : ""}`}>
 
                         <p className="px-4 pb-2 text-xs font-semibold text-gray-400 uppercase">
                             Move to
@@ -92,9 +111,13 @@ export default function TaskCard({ task }) {
                         <div className="border-t border-gray-100 mt-2 pt-2 space-y-1">
 
                             <button
-                                onClick={isDone ? "" : handleEdit}
+                                onClick={handleEdit}
+                                disabled={isDone}
                                 className={`w-full text-left px-4 py-2 
-    ${isDone ? "text-gray-400 cursor-not-allowed" : "hover:bg-gray-50"}`}
+                                ${isDone
+                                        ? "text-gray-400 cursor-not-allowed"
+                                        : "hover:bg-gray-50"
+                                    }`}
                             >
                                 Edit Card
                             </button>
@@ -128,11 +151,9 @@ export default function TaskCard({ task }) {
             {/* Tag */}
             <div className="flex items-center gap-2 mb-3">
                 <span
-                    className={`inline-block px-2.5 py-1 text-xs font-medium rounded
-                    ${isDone
-                            ? "bg-green-50 text-green-700"
-                            : "bg-blue-50 text-blue-700"
-                        }`}
+                    className={`inline-block px-2.5 py-1 text-xs font-medium rounded ${getTagBadgeClasses(
+                        tag
+                    )}`}
                 >
                     {tag}
                 </span>

@@ -1,9 +1,9 @@
 import { useContext } from "react"
-import { TaskContext } from "../context/TaskContext"
+import { TaskContext } from "../context/taskContext"
 
 export default function Header() {
 
-    const { openAddModal, setSearchTerm } = useContext(TaskContext)
+    const { openAddModal, searchTerm, setSearchTerm } = useContext(TaskContext)
 
 
 
@@ -30,8 +30,14 @@ export default function Header() {
                             <path strokeLinecap="round" strokeLinejoin="round"
                                 d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"></path>
                         </svg>
-                        <input onChange={handleSearchChange} type="search" id="card-search" placeholder="Search tasks"
-                            className="w-full rounded-xl border border-gray-200 bg-white pl-11 pr-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none" />
+                        <input
+                            value={searchTerm}
+                            onChange={handleSearchChange}
+                            type="search"
+                            id="card-search"
+                            placeholder="Search tasks"
+                            className="w-full rounded-xl border border-gray-200 bg-white pl-11 pr-4 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:outline-none"
+                        />
                     </div>
                     <button
                         onClick={openAddModal}
